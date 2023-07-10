@@ -1,7 +1,56 @@
 # Ideas
 
+
+Base Analysis Class
 ```python
-print("Hello World")
+
+from pydantic import BaseModel
+from typing import Callable
+
+def analysis_method(fn: Callable, *args, **kwargs) -> Callable:
+    def fn_new(*args, **kwargs):
+        fn(*args, **kwargs)
+    return fn_new
+
+
+class BaseAnalysis(BaseModel):
+    @classmethod
+    def run_analysis(cls, *args, **kwargs):
+        < here is some logic to parse the existing analysis methods and order them correctly and run them on each field of each record of the data >
+
+    @classmethod
+    def base_logic(cls, *args, **kwargs):
+        < do some core stuff here >
+
+   @classmethod(cls...):
+       < generate final analysis of analysis objects to pass to synthetic data generator >
+   etc....
+
+class NumericAnalysis(BaseAnalysis):
+    
+    @analysis_method
+    @classmethod
+    def is_float()
+
+    @analysis_method
+    @classmethod
+    def increment_mean(cls, existing_metadata_object: Some Immutable Object):
+        < increment the mean for field in existing metadata object >
+
+
+
+
+class Analysis(StringAnalysis, NumericAnalysis, BoolAnalysis, ....)
+    < some overarching methods >
+
+
+
+class BaseAnalysisObject(BaseModel):
+    < contain     
+{"str_cnt": <number of times data showed up as string>, "bool_cnt" ...}
+{"str_data" {"cnt": .., "datetime": {"cnt": .., "format".., min/max.. anything else...}, "catsable_"}
+
+    kind of information >
 ```
 
 # Features
