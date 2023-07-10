@@ -22,7 +22,8 @@ class BaseAnalysis(BaseModel):
     def base_logic(cls, *args, **kwargs):
         < do some core stuff here >
 
-   @classmethod(cls...):
+   @classmethod
+   def final_analysis(cls...) -> List[AnalysisObjs]:
        < generate final analysis of analysis objects to pass to synthetic data generator >
    etc....
 
