@@ -7,13 +7,13 @@ Base Analysis Class
 from pydantic import BaseModel
 from typing import Callable
 
-def analysis_method(fn: Callable, *args, **kwargs) -> Callable:
+def field_analysis_method(fn: Callable, *args, **kwargs) -> Callable:
     def fn_new(*args, **kwargs):
         fn(*args, **kwargs)
     return fn_new
 
 
-class BaseAnalysis(BaseModel):
+class BaseFieldAnalysis(BaseModel):
     @classmethod
     def run_analysis(cls, *args, **kwargs):
         < here is some logic to parse the existing analysis methods and order them correctly and run them on each field of each record of the data >
@@ -27,7 +27,7 @@ class BaseAnalysis(BaseModel):
        < generate final analysis of analysis objects to pass to synthetic data generator >
    etc....
 
-class NumericAnalysis(BaseAnalysis):
+class NumericFieldAnalysis(BaseFieldAnalysis):
     
     @analysis_method
     @classmethod
