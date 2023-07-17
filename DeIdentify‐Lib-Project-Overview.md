@@ -39,9 +39,7 @@ class NumericFieldAnalysis(BaseFieldAnalysis):
         < increment the mean for field in existing metadata object >
 
 
-
-
-class Analysis(StringAnalysis, NumericAnalysis, BoolAnalysis, ....)
+class FieldAnalysis(StringAnalysis, NumericAnalysis, BoolAnalysis, ....)
     < some overarching methods >
 
 
