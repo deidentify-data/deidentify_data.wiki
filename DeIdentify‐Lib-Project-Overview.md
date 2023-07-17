@@ -52,6 +52,10 @@ class BaseAnalysisObject(BaseModel):
     kind of information >
 ```
 
+## Cumulative Run Possibilities/Ideas ?
+## Analyzers (CSV, JSON, PANDAS DATAFRAME, TABULAR, ..more??)
+
+
 # Features
 
 
